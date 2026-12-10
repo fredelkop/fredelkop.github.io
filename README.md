@@ -5,43 +5,6 @@ Portfolio for Muhammad Syazwan Marzuki — full-stack developer and security gra
 Static site. No build step, no framework, no CDN. One HTML file, one stylesheet, two ES modules,
 and a self-hosted copy of Three.js.
 
-## Run it
-
-Any static server, from this folder:
-
-```powershell
-php -S 127.0.0.1:8123
-```
-
-Then open <http://127.0.0.1:8123/>. Opening `index.html` from disk will not work — ES modules
-and the `WebGL` textures need `http(s)://`.
-
-## Deploy to GitHub Pages
-
-1. Push this folder to `https://github.com/fredelkop/fredelkop.github.io`.
-2. Settings → Pages → Source: *Deploy from a branch* → `main` → `/ (root)`.
-3. `.nojekyll` is already committed, so Pages serves the files as-is.
-4. The canonical URL in `index.html` assumes the user-site repo name. For a project site
-   (`/portfolio/`) change `<link rel="canonical">` and `og:image` to the full path.
-
-All asset paths are relative, so the site also works from a subfolder.
-
-Desktop pills are 44 px capsules set in the display face at 15 px; the case-study bar on phones keeps
-compact 9–9.5 px labels so four actions fit one row.
-
-## Layout
-
-```
-index.html      index stage + case-study shell + mobile card/slide + about popover
-styles.css      design tokens, giant index, 3D stage, case layout, responsive + reduced-motion
-main.js         project data and UI: palette, about, case study, mobile carousel, cursor, clock, loader
-scene.js        Three.js isometric print cuboid: four image faces, open sides, quarter-turn rolls, lifecycle
-assets/fonts/   Archivo (variable) + Roboto Mono, latin subsets, self-hosted
-assets/img/     WebP screenshots of the four real projects (landscape + full page), plus the two cuboid clips + two MP4 previews
-assets/js/      three.module.min.js (r170)
-tests/          node tests/verify.mjs — static checks, no dependencies
-```
-
 ## Motion
 
 - The cuboid is perspective-projected, tilted so the top and right side stay visible, and scaled up
@@ -66,13 +29,6 @@ tests/          node tests/verify.mjs — static checks, no dependencies
   is visible; the slide no longer animates under reduced motion.
 - The full-page captures in a case study scroll inside their own browser/phone frames, independent of
   the case page.
-
-## Checks
-
-```powershell
-node tests/verify.mjs          # content wiring, image budgets, self-hosting, lifecycle hooks
-node tests/verify.mjs --update # refresh tests/assets.sha256 after an intentional asset change
-```
 
 ## Credits and honesty notes
 
